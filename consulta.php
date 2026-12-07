@@ -5,18 +5,14 @@ header("Access-Control-Allow-Headers: Content-Type");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 header("Content-Type: application/json; charset=UTF-8");
 
-// ========================================
-// TRATAR OPTIONS
-// ========================================
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
 
-// ========================================
-// BANCO
-// ========================================
+
 
 $host = "localhost";
 $db_name = "axon";
@@ -47,9 +43,6 @@ try {
 }
 
 
-// ======================================================
-// GET = BUSCAR CONSULTAS DO USUÁRIO
-// ======================================================
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
@@ -121,33 +114,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 
-// ======================================================
-// POST = CADASTRAR CONSULTA
-// ======================================================
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // ========================================
-    // RECEBER JSON
-    // ========================================
 
     $data = json_decode(
         file_get_contents("php://input"),
         true
     );
 
-    // ========================================
-    // PEGAR DADOS
-    // ========================================
 
     $id_usuario = $data['id_usuario'] ?? '';
     $id_medico = $data['id_medico'] ?? '';
     $data_consulta = $data['data_consulta'] ?? '';
     $horario = $data['horario'] ?? '';
 
-    // ========================================
-    // VALIDAR
-    // ========================================
 
     if (
         empty($id_usuario) ||
@@ -166,9 +148,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
 
-        // ========================================
-        // VERIFICAR USUÁRIO
-        // ========================================
 
         $stmtUsuario = $pdo->prepare(
             "SELECT id_usuario
@@ -200,9 +179,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 
-        // ========================================
-        // VERIFICAR MÉDICO
-        // ========================================
 
         $stmtMedico = $pdo->prepare(
             "SELECT id_medico
@@ -234,9 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 
-        // ========================================
-        // VERIFICAR HORÁRIO
-        // ========================================
+
 
         $stmtExiste = $pdo->prepare(
             "SELECT id_consulta
@@ -276,9 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
 
-        // ========================================
-        // SALVAR CONSULTA
-        // ========================================
+
 
         $sql = "
             INSERT INTO consulta
@@ -324,10 +296,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
 
 
-        // ========================================
-        // RESPOSTA
-        // ========================================
-
         echo json_encode([
             "status" => "success",
             "message" => "Consulta agendada com sucesso!"
@@ -347,9 +315,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 
-// ======================================================
-// MÉTODO NÃO PERMITIDO
-// ======================================================
 
 echo json_encode([
     "status" => "error",
